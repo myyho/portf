@@ -943,6 +943,7 @@ body::before {
     display: flex;
     align-items: center;
     justify-content: space-between; 
+    padding: 50px 0;
 }
 
 /* ------------------------------------------- */
@@ -1026,32 +1027,124 @@ body::before {
     object-fit: contain;
 }
 
-.p2 {
-    /* width: 13%; */
-    width: clamp(50px, 20vw, 200px); 
+
+/* 2. Tạo kiểu dáng và hiệu ứng hover chung bổng-lấp lánh cho cả 2 container */
+.p2-wrap, .p3-wrap {
+    /* Đồng bộ hóa kích thước bắt mắt hơn */
+    width: clamp(80px, 20vw, 280px); 
     height: auto;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    
+    /*ransition mượt mà cho transform và box-shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    
+    position: relative; /* Cần thiết cho pseudo-elements kim loại và .bling */
 }
 
-.p2:hover {
-    transform: translateY(-8px) scale(1.1); 
+/* Hiệu ứng nhấc bổng rõ rệt và đổ bóng kim loại mềm mại chuẩn bling */
+.p2-wrap:hover, .p3-wrap:hover {
+    /* 1. Nhấc bổng rõ rệt lên 12px và phóng to thêm 5% */
+    transform: translateY(-12px) scale(1.05); 
     
-    /* 2. Đổ bóng mềm chuẩn như btn-14 nhưng đổi sang màu tối để nổi trên nền trắng */
-    box-shadow: 0 20px 40px 1px rgba(0, 0, 83, 0.15); 
+    /* 2. Đổ bóng bổng mềm mại chuẩn bling đồng bộ với các nút để tạo chiều sâu */
+    box-shadow: 0 20px 40px rgba(0, 0, 83, 0.2); 
     
-    /* 3. Báo cho trình duyệt chuẩn bị phần cứng để hover cực mượt */
-    will-change: box-shadow, transform;
+    /* 3. Tối ưu hóa xử lý đồ họa */
+    will-change: transform, box-shadow;
+    
+    /* 4. Tùy chọn: Thêm màu nền mờ để ngôi sao tàng hình trắng nổi bật */
+    background-color: rgba(255, 255, 255, 0.1); 
     
     cursor: pointer;
 }
 
-.p3 {
-    /* width: 10%; */
-    width: clamp(50px, 15vw, 200px); 
-    height: auto;
+/* -------------------------------------------------------------------------
+   3. TRỤ TRÁI (p3-wrap): TẠO HÌNH KHIÊN KIM LOẠI
+   ------------------------------------------------------------------------- */
+.p3-wrap {
+    background-color: transparent; /* Nền container trong suốt */
 }
 
+/* Pseudo-element để tạo hình khiên kim loại vững chãi */
+.p3-wrap::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    
+    /* Tạo bề mặt kim loại chải màu xanh đậm bằng radial-gradient */
+    background-image: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1), rgba(0, 0, 83, 0.8));
+    
+    /* Tạo hình khiên kim loại phức tạp bằng border-radius co giãn */
+    border-radius: clamp(15px, 2vw, 30px) clamp(15px, 2vw, 30px) clamp(30px, 4vw, 60px) clamp(30px, 4vw, 60px);
+    
+    /* Bo góc phức tạp cho hình khiên kim loại co giãn */
+    border-top-left-radius: clamp(15px, 2vw, 30px);
+    border-top-right-radius: clamp(15px, 2vw, 30px);
+    border-bottom-left-radius: clamp(30px, 4vw, 60px);
+    border-bottom-right-radius: clamp(30px, 4vw, 60px);
+    
+    box-shadow: 0 4px 8px rgba(0, 0, 83, 0.1); /* Bóng đổ rất nhẹ */
+    
+    z-index: 1; /* Nằm dưới hình ảnh p3 */
+    pointer-events: none; /* Không cản trở click chuột */
+    
+    /* Transition mượt mà cho hiệu ứng kim loại co giãn co giãn hover */
+    transition: all 0.3s ease;
+}
 
+/* Khi hover container wrapper, hình khiên kim loại co giãn sáng lên */
+.p3-wrap:hover::after {
+    background-image: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), rgba(0, 0, 83, 0.6));
+    box-shadow: 0 10px 20px rgba(0, 0, 83, 0.2);
+}
+
+/* Hình ảnh p3 bên trong hình khiên kim loại */
+.p3 {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    position: relative;
+    z-index: 2; /* Nằm trên hình khiên kim loại */
+    
+    /* Bo góc phức tạp thừa hưởng co giãn co giãn từ container */
+    border-radius: inherit; 
+    border-top-left-radius: clamp(15px, 2vw, 30px);
+    border-top-right-radius: clamp(15px, 2vw, 30px);
+    border-bottom-left-radius: clamp(30px, 4vw, 60px);
+    border-bottom-right-radius: clamp(30px, 4vw, 60px);
+}
+
+/* -------------------------------------------------------------------------
+   4. TRỤ PHẢI (p2-wrap): TẠO HÌNH TRÒN KIM LOẠI
+   ------------------------------------------------------------------------- */
+.p2-wrap {
+    /* Tạo hình tròn kim loại co giãn hoàn hảo bằng border-radius 50% co giãn co giãn co giãn */
+    border-radius: 50%;
+    
+    /* Tạo bề mặt kim loại chải màu xanh đậm bằng radial-gradient */
+    background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.1), rgba(0, 0, 83, 0.8));
+    
+    box-shadow: 0 4px 8px rgba(0, 0, 83, 0.1); /* Bóng đổ rất nhẹ */
+}
+
+/* Khi hover container wrapper, hình tròn kim loại sáng lên rõ rệt rõ rệt */
+.p2-wrap:hover {
+    background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.2), rgba(0, 0, 83, 0.6));
+}
+
+/* Hình ảnh p2 bên trong hình tròn kim loại */
+.p2 {
+    width: 70%; /* Biểu tượng > nằm gọn gàng bên trong hình tròn kim loại */
+    height: auto;
+    display: block;
+    object-fit: contain;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%); /* Căn giữa biểu tượng dấu > co giãn hoàn hảo co giãn hoàn hảo */
+    
+    /* Bo góc thừa hưởng bo góc tròn rõ rệt rõ rệt của container co giãn co giãn co giãn */
+    border-radius: inherit; 
+}
 
 /* 1. Đảm bảo nút gốc là một Container giữ vị trí */
 
